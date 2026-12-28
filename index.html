@@ -20,41 +20,24 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stage svg{display:block}
 
-/* 배경: 마당 위에 방을 겹쳐 두고 투명도로만 바꾼다. 0 낮 1 노을 2 밤 */
-.sky,.time{position:absolute;inset:0;opacity:0;transition:opacity 2s}
-.f0{background:linear-gradient(#58bdec,#c9effa 62%)}
-.f1{background:linear-gradient(#f58a6b,#ffd894 62%)}
-.f2{background:linear-gradient(#1f2f6e,#5a6fb8 62%)}
-[data-look="f0"] .f0,[data-look="f1"] .f1,[data-look="f2"] .f2,
-[data-scene="0"] .t0,[data-scene="1"] .t1,[data-scene="2"] .t2{opacity:1}
-.deco{position:absolute;opacity:0;transition:opacity 1.6s;left:5%;bottom:53%;height:34vmin}
-.farm{opacity:1}
-.tree2{left:auto;right:24%;bottom:49%;height:20vmin}
-.fence{left:36%;bottom:46%;height:11vmin}
-@media(orientation:portrait){.deco{left:auto;right:3%;bottom:62%;height:32vmin}.tree2{right:auto;left:4%;bottom:37%;height:26vmin}.fence{right:auto;left:4%;bottom:39%;height:14vmin}}
-.orb{position:absolute;top:5%;right:9%;width:21vmin;height:21vmin}
-.stars{position:absolute;inset:0 0 45%;width:100%;height:55%}
-.cloud{position:absolute;width:34vmin;animation:drift 26s ease-in-out infinite alternate}
-[data-scene="1"] .cloud{opacity:.75}[data-scene="2"] .cloud{opacity:.28}
-.c1{top:7%;left:6%}.c2{top:19%;left:52%;width:24vmin;animation-duration:34s}
-@keyframes drift{to{transform:translateX(9vw)}}
-#land{position:absolute;left:0;bottom:0;width:100%;height:62%}
-#land path{transition:fill 2s}
-.h1{fill:#a5d977}.h2{fill:#7cc557}.h3{fill:#57ab42}
-[data-look="f1"] .h1{fill:#d6c264}[data-look="f1"] .h2{fill:#a9ae4c}[data-look="f1"] .h3{fill:#7f9440}
-[data-look="f2"] .h1{fill:#4b7f86}[data-look="f2"] .h2{fill:#37696c}[data-look="f2"] .h3{fill:#285456}
-.room{position:absolute;inset:0;opacity:0;transition:opacity 1.6s;--wall:#ffe7c4;--dot:#ffdba6;--floor:#dfa86c;--line:#cf9558;--rug:#f08a7c;--rug2:#ffd3c4}
-[data-place="home"] .room{opacity:1}
-[data-scene="1"] .room{--wall:#ffcba4;--dot:#ffba88;--floor:#c98a58;--line:#b67747;--rug:#d9695f;--rug2:#ffc0a0}
-[data-scene="2"] .room{--wall:#6c6699;--dot:#7973a8;--floor:#5d4a70;--line:#50405f;--rug:#8a5f93;--rug2:#a883b3}
-.wall{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--dot) 0 1.3vmin,transparent 1.4vmin) 0 0/11vmin 11vmin var(--wall)}
-.floor{position:absolute;left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(var(--floor) 0 5.6vmin,var(--line) 5.6vmin 6vmin);border-top:1.8vmin solid #fff6e4}
+/* 배경: 방 네 개를 겹쳐 두고 투명도로만 바꾼다. 때는 0 낮 1 노을 2 밤 */
+.room{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;background:var(--wall)}
+.room.on{opacity:1}
+.living{--wall:radial-gradient(circle at 50% 50%,#ffdba6 0 1.3vmin,transparent 1.4vmin) 0 0/11vmin 11vmin #ffe7c4;--floor:repeating-linear-gradient(#dfa86c 0 5.6vmin,#cf9558 5.6vmin 6vmin);--edge:#fff6e4;--rug:#f08a7c;--rug2:#ffd3c4}
+.kitchen{--wall:linear-gradient(#f6fffa 0 .7vmin,transparent .7vmin) 0 0/12vmin 9vmin,linear-gradient(90deg,#f6fffa 0 .7vmin,transparent .7vmin) 0 0/12vmin 9vmin #bfe8d3;--floor:repeating-conic-gradient(#f7e3c6 0 25%,#ecc598 0 50%) 0 0/22vmin 22vmin;--edge:#fff;--rug:#ffcf5c;--rug2:#fff0c0}
+.bedroom{--wall:repeating-linear-gradient(90deg,#d3defa 0 6vmin,#c3d1f5 6vmin 12vmin);--floor:radial-gradient(circle,#cdb8ea 0 .8vmin,transparent .9vmin) 0 0/7vmin 7vmin #bda4e0;--edge:#fff;--rug:#8fb8ef;--rug2:#dbe8ff}
+.bath{--wall:linear-gradient(#fff 0 .6vmin,transparent .6vmin) 0 0/9vmin 9vmin,linear-gradient(90deg,#fff 0 .6vmin,transparent .6vmin) 0 0/9vmin 9vmin #a9dfee;--floor:repeating-conic-gradient(#f3fafc 0 25%,#c9e3ec 0 50%) 0 0/13vmin 13vmin;--edge:#6fc0d8;--rug:#ff9ec2;--rug2:#ffd6e6}
+.floor{position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--floor);border-top:1.8vmin solid var(--edge)}
 .rug{position:absolute;left:12%;right:12%;bottom:3%;height:30%;border-radius:50%;background:var(--rug);border:1.6vmin solid var(--rug2)}
+.tint{position:absolute;inset:0;transition:background-color 2s}
+[data-scene="1"] .tint{background-color:rgba(255,120,50,.2)}
+[data-scene="2"] .tint{background-color:rgba(38,28,92,.42)}
 .win{position:absolute;left:24%;top:5%;height:42vmin}
-.pic{position:absolute;right:8%;top:7%;height:22vmin}
+.pic{position:absolute;right:7%;top:6%;height:24vmin}
+.item{position:absolute;left:66%;bottom:43%;height:40vmin}
 .n{opacity:0;transition:opacity 2s}
 [data-scene="0"] .n0,[data-scene="1"] .n1,[data-scene="2"] .n2{opacity:1}
-@media(orientation:portrait){.floor{height:74%}.rug{left:-12%;right:-12%;bottom:9%;height:46%}.win{left:auto;right:7%;top:4%;height:46vmin}.pic{right:auto;left:26%;top:3%;height:18vmin}}
+@media(orientation:portrait){.floor{height:74%}.rug{left:-12%;right:-12%;bottom:9%;height:46%}.win{left:auto;right:6%;top:3.5%;height:38vmin}.pic{right:auto;left:20%;top:3%;height:21vmin}.item{left:auto;right:7%;bottom:60%;height:35vmin}}
 
 /* 숨는 자리 */
 .spot{position:absolute;width:min(30vw,47vh);aspect-ratio:200/265}
@@ -62,7 +45,6 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
 #s0{left:3%;bottom:7%}#s1{left:50%;bottom:15%;transform:translateX(-50%)}#s2{right:3%;bottom:7%}
 @media(orientation:portrait){
   .spot{width:min(50vw,23vh)}
-  #land{height:80%}
   #s0{left:6%;bottom:auto;top:15%}#s1{left:auto;right:6%;bottom:auto;top:41%;transform:none}#s2{left:8%;right:auto;bottom:auto;top:67%}
 }
 .pop{transform:translateY(84px);transition:transform .32s ease-in}
@@ -126,9 +108,9 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
 #box::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 200px rgba(50,30,60,.55);border:4px solid #fff;pointer-events:none}
 #zoom{width:100%;height:44px;accent-color:#c93f2d}
 @media(prefers-reduced-motion:reduce){
-  .cloud,.eyes,.party .hop{animation:none}
+  .eyes,.party .hop{animation:none}
   .pop,.open .pop{transition:transform .2s ease-out}
-  .sky,.time,.room,.n,#land path{transition-duration:.4s}
+  .room,.tint,.n{transition-duration:.4s}
 }
 </style>
 </head>
@@ -139,36 +121,8 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
   <clipPath id="holeClip"><rect x="-40" y="-90" width="280" height="308"/></clipPath>
 </defs></svg>
 
-<div id="stage" data-scene="0" data-look="f0" data-place="home" role="application" aria-label="까꿍 놀이. 아무 곳이나 누르면 가족이 나와요">
-  <div class="sky f0"></div><div class="sky f1"></div><div class="sky f2"></div>
-  <div class="time t0">
-    <svg class="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ffe88a" opacity=".45"/><circle cx="50" cy="50" r="35" fill="#ffd23f"/><path d="M50 15a35 35 0 1 1-25 60 40 40 0 0 0 25-60z" fill="#ffbf2b"/></svg>
-  </div>
-  <div class="time t1">
-    <svg class="orb" style="top:19%" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ffd9a0" opacity=".5"/><circle cx="50" cy="50" r="36" fill="#ff6f4e"/></svg>
-  </div>
-  <div class="time t2">
-    <svg class="stars" id="stars" viewBox="0 0 100 55" preserveAspectRatio="none"></svg>
-    <svg class="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff3bd" opacity=".16"/><path d="M62 14a37 37 0 1 0 24 48A31 31 0 0 1 62 14z" fill="#ffeeb0"/></svg>
-  </div>
-  <svg class="cloud c1" viewBox="0 -6 120 62"><path d="M22 52a18 18 0 0 1 0-36 26 26 0 0 1 48-4 21 21 0 0 1 32 16 12 12 0 0 1-2 24z" fill="#fff"/><path d="M22 52a18 18 0 0 1-17-12c22 8 78 6 105-4a12 12 0 0 1-10 16z" fill="#d9ecf5"/></svg>
-  <svg class="cloud c2" viewBox="0 -6 120 62"><path d="M22 52a18 18 0 0 1 0-36 26 26 0 0 1 48-4 21 21 0 0 1 32 16 12 12 0 0 1-2 24z" fill="#fff"/></svg>
-  <svg id="land" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
-    <path class="h1" d="M0 10C14-2 30-2 46 9S82 20 100 4V62H0z"/>
-    <path class="h2" d="M0 24C20 14 34 18 52 23S84 24 100 16V62H0z"/>
-    <path class="h3" d="M0 44C24 34 52 46 72 42S92 36 100 38V62H0z"/>
-  </svg>
-  <svg class="deco farm" data-base="12 144 122" viewBox="0 0 160 130" aria-hidden="true"><path d="M112 36q0-22 16-22t16 22v84h-32z" fill="#e9e4da"/><path d="M130 14q14 2 14 22v84h-12z" fill="#c9c1b4"/><path d="M108 38q0-28 20-28t20 28z" fill="#9aa7b5"/><path d="M12 62L62 22l50 40v60H12z" fill="#d8483a"/><path d="M84 40l28 22v60H84z" fill="#b8362c"/><path d="M4 66L62 18l58 48" fill="none" stroke="#fff3e0" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="78" width="44" height="44" fill="#8e2a22"/><path d="M42 80l40 40M82 80l-40 40M41 79h42v42H41z" fill="none" stroke="#fff3e0" stroke-width="5"/><circle cx="62" cy="54" r="10" fill="#8e2a22" stroke="#fff3e0" stroke-width="5"/></svg>
-  <svg class="deco farm fence" data-base="12 144 42" viewBox="0 0 170 44" aria-hidden="true"><path d="M0 16h170M0 32h170" stroke="#e7d9c0" stroke-width="7"/><path d="M12 44V8l6-6 6 6v36zM52 44V8l6-6 6 6v36zM92 44V8l6-6 6 6v36zM132 44V8l6-6 6 6v36z" fill="#fff6e4"/></svg>
-  <div class="room" aria-hidden="true"><div class="wall"></div>
-    <svg class="win" viewBox="0 0 150 130"><rect x="8" y="6" width="134" height="110" rx="8" fill="#fff6e4"/>
-      <g class="n n0"><path d="M18 16h114v90H18z" fill="#8fd4f3"/><circle cx="108" cy="38" r="13" fill="#ffd23f"/><path d="M30 62a9 9 0 0 1 4-17 14 14 0 0 1 26 0 9 9 0 0 1 2 17z" fill="#fff"/></g>
-      <g class="n n1"><path d="M18 16h114v90H18z" fill="#ffb27c"/><circle cx="96" cy="72" r="16" fill="#ff6f4e"/></g>
-      <g class="n n2"><path d="M18 16h114v90H18z" fill="#2b3a7c"/><path d="M110 26a16 16 0 1 0 10 22 14 14 0 0 1-10-22z" fill="#ffeeb0"/><path d="M36 34h.01M56 52h.01M42 72h.01M84 30h.01M70 74h.01" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/></g>
-      <path d="M18 106c30-24 74-20 114-6v6z" fill="#7cc557"/><path d="M75 16v90M18 61h114" stroke="#fff6e4" stroke-width="6"/><path d="M0 114h150v12H0z" fill="#fffdf4"/>
-      <path d="M2 2h34c2 40-6 76-34 98zM148 2h-34c-2 40 6 76 34 98z" fill="#f58a7a"/><path d="M0 0h150v10H0z" fill="#c98842"/></svg>
-    <svg class="pic" viewBox="0 0 100 90"><rect x="2" y="2" width="96" height="86" rx="8" fill="#c98842"/><rect x="12" y="12" width="76" height="66" rx="3" fill="#fffdf4"/><path d="M50 68C18 46 34 22 50 36c16-14 32 10 0 32z" fill="#ff7f7a"/></svg>
-    <div class="floor"></div><div class="rug"></div></div>
+<div id="stage" data-scene="0" role="application" aria-label="까꿍 놀이. 아무 곳이나 누르면 가족이 나와요">
+  <div id="rooms" aria-hidden="true"></div>
   <div id="garden"></div>
   <div class="spot" id="s0"></div>
   <div class="spot" id="s1"></div>
@@ -188,8 +142,9 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
   </div>
   <div id="card" hidden>
     <h1>어른용 설정</h1>
-    <p>이 창은 가만히 두면 저절로 닫혀요.</p>
+    <p>이 창은 가만히 두면 저절로 닫혀요. 녹음이 없는 가족은 AI로 만든 목소리가 불러 줘요.</p>
     <button id="bSound" type="button"><span>소리</span><span></span></button>
+    <button id="bVoice" type="button"><span>AI 목소리로 불러 주기</span><span></span></button>
     <button id="bFam" type="button"><span>가족 사진·목소리</span><span></span></button>
     <button id="bFull" type="button"><span>전체 화면</span><span></span></button>
     <button id="back" type="button">놀이로 돌아가기</button>
@@ -270,20 +225,50 @@ const face = p => `<svg viewBox="32 -8 136 148" aria-hidden="true">${headSvg(p)}
 const esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 
 const STAR = '<path d="M12 1l3.2 7 7.6.8-5.700 5.100 1.600 7.600L12 17.700l-6.700 3.800 1.600-7.600L1.200 8.800 8.800 8z" ';
-const COVERS = { home: [
-  '<path d="M22 220v-72c0-22 14-28 34-28h88c20 0 34 6 34 28v72z" fill="#4fb0a5"/><path d="M100 122v70" stroke="#3b958b" stroke-width="5"/><path d="M34 186h132v26H34z" fill="#6bcabe"/><path d="M4 172c0-22 32-22 34 0v24h124v-24c2-22 34-22 34 0v50H4z" fill="#38907f"/><path d="M20 222h16v8H20zM164 222h16v8h-16z" fill="#7b4b29"/><path d="M118 146l34-8 8 34-34 8z" fill="#ffd23f"/>',
-  '<rect x="16" y="140" width="168" height="84" rx="12" fill="#5a8be0"/><path d="M148 140h24q12 0 12 12v60q0 12-12 12h-24z" fill="#4170c2"/><rect x="8" y="126" width="184" height="24" rx="10" fill="#7aa6f0"/><g transform="translate(64 154) scale(2.700)">' + STAR + 'fill="#ffd23f"/></g>',
-  '<rect x="16" y="140" width="168" height="84" rx="8" fill="#ea5545"/><path d="M146 140h30q8 0 8 8v68q0 8-8 8h-30z" fill="#c93f33"/><rect x="86" y="140" width="28" height="84" fill="#ffd652"/><rect x="8" y="124" width="184" height="26" rx="8" fill="#ff7a62"/><rect x="86" y="124" width="28" height="26" fill="#ffe486"/>'
-], yard: [
-  '<path d="M16 222C-6 204 0 172 22 170c-4-28 24-46 44-32 10-22 48-24 60-2 24-12 50 6 46 32 24 4 30 36 10 54z" fill="#3f9a3c"/><path d="M22 170c-4-28 24-46 44-32 10-22 48-24 60-2 20-10 40 0 45 18-22-10-40-4-46 12-16-16-44-12-52 8-14-12-36-14-51-4z" fill="#66bd4f"/><g fill="#ff6f5e"><circle cx="38" cy="196" r="7"/><circle cx="164" cy="190" r="7"/><circle cx="150" cy="154" r="6"/></g>',
-  '<path d="M14 138h172l-16 78q-2 8-10 8H40q-8 0-10-8z" fill="#c98842"/><path d="M150 138h36l-16 78q-2 8-10 8h-24z" fill="#a96b2d"/><path d="M22 164h156M27 190h146" stroke="#e5ad68" stroke-width="7"/><path d="M52 142l8 80M84 142l4 80M116 142l-4 80M148 142l-8 80" stroke="#99602a" stroke-width="5"/><rect x="6" y="126" width="188" height="22" rx="11" fill="#e0a45c"/>',
-  '<g fill="#4ea043"><path d="M34 152C20 128 22 112 30 104c14 8 22 24 24 44zM166 152c14-24 12-40 4-48-14 8-22 24-24 44z"/><path d="M60 152c-14-22-10-42 0-50 14 10 18 30 14 50zM140 152c14-22 10-42 0-50-14 10-18 30-14 50z" fill="#66bd4f"/><path d="M84 152c-6-24 4-42 16-48 12 6 22 24 16 48z"/></g><g fill="#ff6f5e"><circle cx="46" cy="122" r="11"/><circle cx="154" cy="122" r="11"/></g><g fill="#ffd23f"><circle cx="100" cy="128" r="12"/></g><g fill="#fff"><circle cx="46" cy="122" r="4"/><circle cx="154" cy="122" r="4"/><circle cx="100" cy="128" r="4"/></g><path d="M28 160h144l-14 58q-2 6-8 6H50q-6 0-8-6z" fill="#d9744a"/><path d="M146 160h26l-14 58q-2 6-8 6h-18z" fill="#bd5d36"/><rect x="18" y="142" width="164" height="24" rx="9" fill="#ee9163"/>'
-] };
+/* 방마다 벽에 거는 것(pic), 바닥에 서 있는 것(item), 커튼 색(cur), 숨는 곳 셋(covers) */
+const ROOMS = {
+  living: { cur: ['#f58a7a', '#c98842'],
+    pic: '<rect x="2" y="2" width="96" height="86" rx="8" fill="#c98842"/><rect x="12" y="12" width="76" height="66" rx="3" fill="#fffdf4"/><path d="M50 68C18 46 34 22 50 36c16-14 32 10 0 32z" fill="#ff7f7a"/>',
+    item: '<path d="M50 88C20 84 8 60 12 40c22 4 36 22 38 48zM50 88c30-4 42-28 38-48-22 4-36 22-38 48z" fill="#4ea043"/><path d="M50 90C34 62 34 30 50 10c16 20 16 52 0 80z" fill="#6cc257"/><path d="M50 20v68" stroke="#4ea043" stroke-width="3"/><path d="M24 88h52l-8 38q-1 4-5 4H37q-4 0-5-4z" fill="#fff6e4"/><path d="M62 88h14l-8 38q-1 4-5 4h-8z" fill="#e6d8c0"/><path d="M27 100h46l-2 10H29z" fill="#4fb0a5"/>',
+    covers: [
+      '<path d="M22 220v-72c0-22 14-28 34-28h88c20 0 34 6 34 28v72z" fill="#4fb0a5"/><path d="M100 122v70" stroke="#3b958b" stroke-width="5"/><path d="M34 186h132v26H34z" fill="#6bcabe"/><path d="M4 172c0-22 32-22 34 0v24h124v-24c2-22 34-22 34 0v50H4z" fill="#38907f"/><path d="M20 222h16v8H20zM164 222h16v8h-16z" fill="#7b4b29"/><path d="M118 146l34-8 8 34-34 8z" fill="#ffd23f"/>',
+      '<rect x="16" y="140" width="168" height="84" rx="12" fill="#5a8be0"/><path d="M148 140h24q12 0 12 12v60q0 12-12 12h-24z" fill="#4170c2"/><rect x="8" y="126" width="184" height="24" rx="10" fill="#7aa6f0"/><g transform="translate(64 154) scale(2.700)">' + STAR + 'fill="#ffd23f"/></g>',
+      '<path d="M14 126h172v98H14z" fill="#9b6bd3"/><path d="M150 126h36v98h-36z" fill="#7f51b5"/><path d="M88 126h24v98H88z" fill="#ffd652"/><rect x="6" y="122" width="188" height="26" rx="8" fill="#b98cf0"/><path d="M88 122h24v26H88z" fill="#ffe486"/><path d="M98 122c-34-2-40-28-20-28 14 0 20 14 22 26 2-12 8-26 22-26 20 0 14 26-20 28z" fill="#ffd652"/>'] },
+  kitchen: { cur: ['#ffc94a', '#8a5a34'],
+    pic: '<path d="M0 60h110v10H0z" fill="#b5763f"/><path d="M14 70v10M96 70v10" stroke="#8a5a34" stroke-width="6"/><path d="M8 32h28v18q0 10-10 10h-8q-10 0-10-10z" fill="#ff7a62"/><path d="M36 38h6q6 8-6 12" fill="none" stroke="#ff7a62" stroke-width="5"/><path d="M50 22h22v38H50z" fill="#fff6e4"/><path d="M48 14h26v10H48z" fill="#4fb0a5"/><path d="M53 34h16v14H53z" fill="#ffc94a"/><path d="M82 40h24q0 20-12 20T82 40z" fill="#5aa9e6"/>',
+    item: '<rect x="12" y="2" width="76" height="124" rx="10" fill="#fdfdfd"/><path d="M70 2h8q10 0 10 10v104q0 10-10 10h-8z" fill="#dfe6ee"/><path d="M12 48h76" stroke="#c5d0dc" stroke-width="4"/><path d="M22 20v16M22 60v26" stroke="#9fb0c2" stroke-width="6" stroke-linecap="round"/><path d="M50 74c-14-10-7-20 0-13 7-7 14 3 0 13z" fill="#ff7a62"/><rect x="42" y="18" width="18" height="16" rx="2" fill="#ffc94a"/><path d="M20 126h12v5H20zM68 126h12v5H68z" fill="#8b98a8"/>',
+    covers: [
+      '<path d="M2 156h30v16H2zM168 156h30v16h-30z" fill="#b8433a"/><path d="M22 136h156v58q0 30-30 30H52q-30 0-30-30z" fill="#ea5f52"/><path d="M148 136h30v58q0 30-30 30h-18q18-6 18-30z" fill="#c9483d"/><rect x="14" y="124" width="172" height="22" rx="11" fill="#ff8d7d"/><path d="M40 162q0 34 14 44" fill="none" stroke="#ffb3a6" stroke-width="8" stroke-linecap="round"/>',
+      '<path d="M12 136h176l6 88H6z" fill="#fff"/><path d="M12 136h22l-2 88H6zM56 136h22v88H54zM100 136h22l2 88h-24zM144 136h22l4 88h-22z" fill="#6cb8f0"/><path d="M9 166h182l1 20H8z" fill="#6cb8f0" opacity=".55"/><rect x="4" y="124" width="192" height="18" rx="8" fill="#c98842"/>',
+      '<g fill="#ff5f52"><circle cx="46" cy="138" r="20"/><circle cx="128" cy="136" r="20"/></g><g fill="#ffb02e"><circle cx="88" cy="134" r="21"/><circle cx="162" cy="140" r="18"/></g><path d="M46 122q2-10 10-12M128 120q2-10 10-12M88 116q4-8 10-10" stroke="#4e8f3a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M12 148h176v76H12z" fill="#d79a58"/><path d="M12 170h176M12 196h176" stroke="#a96b2d" stroke-width="6"/><path d="M12 148h16v76H12zM172 148h16v76h-16z" fill="#b87a3c"/>'] },
+  bedroom: { cur: ['#8f9ff0', '#fffdf4'],
+    pic: '<path d="M50 0v14M10 16h80" stroke="#a98bd0" stroke-width="5" stroke-linecap="round"/><path d="M14 16v22M50 16v34M86 16v18" stroke="#a98bd0" stroke-width="3"/><path d="M22 38a14 14 0 1 0 6 22 12 12 0 0 1-6-22z" fill="#ffd23f"/><g transform="translate(35 48) scale(1.250)">' + STAR + 'fill="#ff9ec2"/></g><path d="M74 52a8 8 0 0 1 2-15 11 11 0 0 1 20 1 7 7 0 0 1 0 14z" fill="#fff"/>',
+    item: '<path d="M30 52L40 14h28l10 38z" fill="#ffe486"/><path d="M50 52h8v18h-8z" fill="#c98842"/><path d="M36 70h36v7H36z" fill="#a96b2d"/><rect x="8" y="76" width="92" height="50" rx="6" fill="#f3b8cf"/><path d="M82 76h12q6 0 6 6v38q0 6-6 6H82z" fill="#d993b0"/><path d="M16 84h62v15H16zM16 104h62v15H16z" fill="#fbd6e4"/><circle cx="47" cy="91" r="3.500" fill="#b8607f"/><circle cx="47" cy="111" r="3.500" fill="#b8607f"/>',
+    covers: [
+      '<path d="M4 224v-66c0-26 18-34 40-34h112c22 0 40 8 40 34v66z" fill="#5f86d8"/><path d="M164 128c20 4 32 12 32 30v66h-34c12-30 12-66 2-96z" fill="#466bbb"/><path d="M4 162c0-28 18-38 40-38h112c22 0 40 10 40 38-30 12-60-6-96 2-36 6-66 8-96-2z" fill="#fff"/><g fill="#ffd23f"><circle cx="38" cy="196" r="7"/><circle cx="84" cy="206" r="7"/><circle cx="130" cy="194" r="7"/><circle cx="172" cy="204" r="6"/></g>',
+      '<path d="M26 218h16v10H26zM158 218h16v10h-16z" fill="#8a5a34"/><rect x="14" y="128" width="172" height="94" rx="8" fill="#f0b676"/><path d="M152 128h26q8 0 8 8v78q0 8-8 8h-26z" fill="#d6965a"/><rect x="6" y="122" width="188" height="16" rx="7" fill="#ffd09a"/><path d="M26 146h118v30H26zM26 184h118v30H26z" fill="#ffd9ac"/><g fill="#b8733a"><circle cx="60" cy="161" r="5"/><circle cx="110" cy="161" r="5"/><circle cx="60" cy="199" r="5"/><circle cx="110" cy="199" r="5"/></g>',
+      '<path d="M8 178q-6 24 2 44 90 8 180 0 8-20 2-44-92-12-184 0z" fill="#ff9ec2"/><path d="M150 173l42 5q6 24-2 44l-40 4q10-26 0-53z" fill="#e67fa7"/><path d="M20 128q-8 28 0 54 80 10 160 0 8-26 0-54-80-10-160 0z" fill="#fff4cf"/><path d="M146 123l34 5q8 26 0 54l-34 4q10-30 0-63z" fill="#efdca6"/><g transform="translate(66 136) scale(1.500)">' + STAR + 'fill="#ffc94a"/></g>'] },
+  bath: { cur: ['#7fd0c4', '#fff'],
+    pic: '<ellipse cx="50" cy="46" rx="40" ry="44" fill="#fff"/><ellipse cx="50" cy="46" rx="32" ry="36" fill="#d8f1fa"/><path d="M32 52l22-28M44 62l26-34" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+    item: '<path d="M50 30c0-22 28-22 28 0" fill="none" stroke="#9fb0c2" stroke-width="8" stroke-linecap="round"/><path d="M50 28v22" stroke="#9fb0c2" stroke-width="8"/><path d="M78 40q8 10 0 14-8-4 0-14z" fill="#5aa9e6"/><path d="M4 48h92q-2 34-32 36H36Q6 82 4 48z" fill="#fff"/><path d="M76 48h20q-2 34-32 36h-8q18-8 20-36z" fill="#dbe7ee"/><path d="M36 84h28l4 44H32z" fill="#eef5f8"/><path d="M54 84h10l4 44H56z" fill="#d3e0e8"/><path d="M12 38h14v10H12z" fill="#ff9ec2"/><path d="M16 32h6v6h-6z" fill="#e67fa7"/>',
+    covers: [
+      '<path d="M34 212h18l-6 16H32zM148 212h18l2 16h-14z" fill="#e0a93a"/><path d="M12 146h176q0 74-46 74H58q-46 0-46-74z" fill="#fff"/><path d="M152 146h36q0 74-46 74h-22q30-14 32-74z" fill="#d5e4ec"/><rect x="2" y="136" width="196" height="18" rx="9" fill="#f2f8fb"/><g fill="#eafaff" stroke="#a9dfee" stroke-width="3"><circle cx="30" cy="134" r="14"/><circle cx="56" cy="128" r="18"/><circle cx="86" cy="132" r="15"/><circle cx="114" cy="128" r="18"/><circle cx="144" cy="132" r="16"/><circle cx="170" cy="134" r="13"/></g>',
+      '<rect x="18" y="124" width="164" height="100" rx="12" fill="#fdfdfd"/><path d="M152 124h18q12 0 12 12v76q0 12-12 12h-18z" fill="#dbe4ec"/><path d="M18 148h164" stroke="#c5d0dc" stroke-width="4"/><rect x="30" y="132" width="34" height="9" rx="4" fill="#9fb0c2"/><circle cx="126" cy="136" r="5" fill="#ff7a62"/><circle cx="143" cy="136" r="5" fill="#4fc0b0"/><circle cx="96" cy="186" r="33" fill="#9fb0c2"/><circle cx="96" cy="186" r="25" fill="#7cc4ea"/><path d="M72 190q12-10 24 0t24 0q-2 20-24 21-22-1-24-21z" fill="#cfeefb"/>',
+      '<path d="M26 152c-4-26 20-34 34-22 12-14 34-12 42 0 12-12 34-10 40 2 18-4 34 4 30 20z" fill="#fff4cf"/><path d="M60 130q12 6 12 22M102 130q-10 8-8 22M142 132q-8 8-6 20" fill="none" stroke="#e6cf96" stroke-width="5" stroke-linecap="round"/><path d="M14 146h172l-14 72q-1 6-8 6H36q-7 0-8-6z" fill="#ff8fb5"/><path d="M150 146h36l-14 72q-1 6-8 6h-24z" fill="#e06d97"/><g fill="#ffc6da"><rect x="42" y="168" width="12" height="36" rx="6"/><rect x="68" y="168" width="12" height="36" rx="6"/><rect x="94" y="168" width="12" height="36" rx="6"/><rect x="120" y="168" width="12" height="36" rx="6"/></g><rect x="6" y="140" width="188" height="16" rx="8" fill="#ffb3cc"/>'] }
+};
+$('rooms').innerHTML = Object.entries(ROOMS).map(([k, o]) => `<div class="room ${k}" data-k="${k}"><div class="floor"></div><div class="rug"></div>
+  <svg class="pic" viewBox="0 0 110 92">${o.pic}</svg><svg class="item" viewBox="0 0 108 132">${o.item}</svg><div class="tint"></div>
+  <svg class="win" viewBox="0 0 150 130"><rect x="8" y="6" width="134" height="110" rx="8" fill="#fff6e4"/>
+    <g class="n n0"><path d="M18 16h114v90H18z" fill="#8fd4f3"/><circle cx="96" cy="38" r="12" fill="#ffd23f"/><path d="M36 66a9 9 0 0 1 4-17 14 14 0 0 1 26 0 9 9 0 0 1 2 17z" fill="#fff"/></g>
+    <g class="n n1"><path d="M18 16h114v90H18z" fill="#ffb27c"/><circle cx="96" cy="78" r="16" fill="#ff6f4e"/></g>
+    <g class="n n2"><path d="M18 16h114v90H18z" fill="#2b3a7c"/><path d="M98 28a14 14 0 1 0 10 20 13 13 0 0 1-10-20z" fill="#ffeeb0"/><path d="M50 32h.01M62 54h.01M46 78h.01M88 80h.01M66 92h.01" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/></g>
+    <path d="M75 16v90M18 61h114" stroke="#fff6e4" stroke-width="6"/><path d="M0 114h150v12H0z" fill="#fffdf4"/>
+    <path d="M2 2h34c2 40-6 76-34 98zM148 2h-34c-2 40 6 76 34 98z" fill="${o.cur[0]}"/><path d="M0 0h150v10H0z" fill="${o.cur[1]}"/></svg></div>`).join('');
 
 /* ---------- 소리: 합성한 효과음과 가족이 녹음한 말 ---------- */
 let ac = null, out = null, noiseBuf = null, bus = null;
 let ran = false, redo = null, clock = { at: 0, t: -1 };   /* ran: 한 번이라도 소리가 났는가, redo: 방금 낸 소리 */
-const opt = { sound: true };
+const opt = { sound: true, voice: true };
 try { Object.assign(opt, JSON.parse(localStorage.getItem('family-opt') || '{}')); } catch {}
 
 function build() {
@@ -375,6 +360,10 @@ function peek(p) {
   tone(.2, .4, [f * 1.5, f * 1.34], { type: 'triangle', g: .55 });
   tone(.3, .3, [f * 4, f * 4.5], { g: .1 });
 }
+const load = (name, to, k) => fetch(`sounds/${name}.wav`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => {
+  const v = new DataView(b);
+  if (v.getUint32(0) === 0x52494646 && v.getUint32(36) === 0x64617461) to[k] = { rate: v.getUint32(24, true), pcm: new Int16Array(b, 44) };
+}).catch(() => {});
 function playPcm(c, gain, end) {
   if (!ac || !opt.sound) return null;
   try {
@@ -409,14 +398,30 @@ function hush() {
   saidAt = 0;
   if (clipSrc) { try { clipSrc.stop(); } catch {} clipSrc = null; }
 }
-function playClip(p) { if (p.clip) clipSrc = playPcm(p.clip, 1.7, src => { if (clipSrc === src) clipSrc = null; }); }
-/* 까꿍 소리가 끝나면 가족이 녹음한 말을 들려준다 */
+/* 녹음이 없으면 미리 만든 목소리로 "까꿍, 엄마" 하고 부른다. "큰이모"처럼 앞에 말이 붙어도 끝이 같으면 그 호칭으로 부른다 */
+const CALL = { 엄마: 'mom', 아빠: 'dad', 할머니: 'gma', 할아버지: 'gpa', 아기: 'baby', 이모: 'auntm', 고모: 'auntd', 삼촌: 'uncle', 언니: 'sisf', 누나: 'sism', 오빠: 'brof', 형: 'brom' };
+const lines = {}, said = {};
+for (const k of ['peek', ...Object.values(CALL)]) load('say-' + k, lines, k);
+function lineOf(p) {
+  const hit = Object.keys(CALL).find(n => p.n.endsWith(n)), a = lines.peek, b = hit && lines[CALL[hit]];
+  if (!a || !b) return a || b;
+  if (!said[hit]) {
+    const gap = Math.round(a.rate * .28), pcm = new Int16Array(a.pcm.length + gap + b.pcm.length);
+    pcm.set(a.pcm); pcm.set(b.pcm, a.pcm.length + gap);
+    said[hit] = { rate: a.rate, pcm };
+  }
+  return said[hit];
+}
+const voiceOf = p => p.clip || (opt.voice ? lineOf(p) : null);
+function playClip(p) { const c = voiceOf(p); if (c) clipSrc = playPcm(c, p.clip ? 1.7 : 1.5, src => { if (clipSrc === src) clipSrc = null; }); }
+/* 까꿍 소리가 끝나면 가족이 녹음한 말이나 호칭을 들려준다 */
 function tell(p) {
   clearTimeout(sayTimer);
   if (!opt.sound) return;
   saidAt = performance.now() + PEEK_MS;
-  if (!p.clip) return;
-  saidAt += p.clip.pcm.length / p.clip.rate * 1000;
+  const c = voiceOf(p);
+  if (!c) return;
+  saidAt += c.pcm.length / c.rate * 1000;
   sayTimer = setTimeout(() => playClip(p), PEEK_MS);
 }
 
@@ -448,14 +453,14 @@ function burst(x, y, n = 6) {
     an.onfinish = () => el.remove();
   }
 }
-/* 마당에는 꽃이 피고, 방에는 장난감이 놓인다 */
+/* 바닥을 누르면 장난감이 놓인다 */
 function plant(x, y) {
   const c = pick(['#ff6b5e', '#ffd23f', '#ff9ec2', '#ffffff', '#b98cf0']), d = c === '#ffd23f' ? '#ff9a3d' : '#ffc02e';
-  const petals = [0, 72, 144, 216, 288].map(a => `<ellipse cx="30" cy="11" rx="8" ry="10" fill="${c}" transform="rotate(${a} 30 22)"/>`).join('');
-  const art = place === 'yard' ? `<path d="M30 24v34" stroke="#2f7d32" stroke-width="4" stroke-linecap="round"/><path d="M30 48q12-12 18-6q-6 10-18 6z" fill="#3c9440"/>${petals}<circle cx="30" cy="22" r="7" fill="${d}"/>` : pick([
+  const art = pick([
     `<circle cx="30" cy="38" r="20" fill="${c}"/><path d="M12 30q18 12 36 0M12 46q18-12 36 0" fill="none" stroke="${d}" stroke-width="5"/><circle cx="23" cy="28" r="4" fill="#fff" opacity=".8"/>`,
     `<rect x="12" y="24" width="34" height="34" rx="6" fill="${c}"/><path d="M29 50c-14-9-7-18 0-12 7-6 14 3 0 12z" fill="${d}"/>`,
-    `<path d="M8 40c0 26 44 26 46 2 0-10-10-6-16-4-2-6 4-8 2-16-3-12-24-12-24 2 0 8 4 8 2 14-4 2-10-4-10 2z" fill="#ffd23f"/><circle cx="25" cy="22" r="2.600" fill="#3b2418"/><path d="M6 26q8-6 11 0q-6 6-11 0z" fill="#ff8a1f"/>`]);
+    `<path d="M4 48V36q0-6 6-6h6l6-12h18l8 12h2q8 0 8 8v10z" fill="${c}"/><path d="M20 30l4-8h6v8zM34 30v-8h5l5 8z" fill="#cfeefb"/><circle cx="17" cy="49" r="8" fill="#4a3a48"/><circle cx="45" cy="49" r="8" fill="#4a3a48"/><circle cx="17" cy="49" r="3" fill="${d}"/><circle cx="45" cy="49" r="3" fill="${d}"/>`,
+    `<circle cx="16" cy="20" r="8" fill="#b9794a"/><circle cx="44" cy="20" r="8" fill="#b9794a"/><ellipse cx="30" cy="50" rx="17" ry="10" fill="#b9794a"/><circle cx="30" cy="30" r="18" fill="#c98a58"/><ellipse cx="30" cy="36" rx="8" ry="6" fill="#ffe5c4"/><circle cx="23" cy="27" r="2.500" fill="#3b2418"/><circle cx="37" cy="27" r="2.500" fill="#3b2418"/><circle cx="30" cy="33" r="2.500" fill="#3b2418"/>`]);
   const el = add(garden, 'flower', `<svg viewBox="0 0 60 60">${art}</svg>`, 16);
   const at = `translate(${x}px,${y}px)`;
   el.style.transform = at; el.style.transformOrigin = '50% 100%';
@@ -469,7 +474,7 @@ let people = FIRST();
 /* ---------- 까꿍 ---------- */
 const spots = [0, 1, 2].map(i => ({ el: $('s' + i), i, p: null, open: false }));
 let deck = [];
-let round = 0, place = 'home', turning = false, lastFound = 0;
+let round = 0, place = 'living', turning = false, lastFound = 0;
 
 function hide(s, p) {
   const w = p.n.length * 28 + 26;
@@ -478,15 +483,13 @@ function hide(s, p) {
   s.el.innerHTML = `<svg viewBox="0 -30 200 265" aria-hidden="true">
     <ellipse cx="100" cy="222" rx="98" ry="12" fill="#17342a" opacity=".22"/>
     <g clip-path="url(#holeClip)"><g class="pop"><g class="hop">${personSvg(p)}</g></g></g>
-    <g class="cover">${COVERS[place][s.i]}</g>
+    <g class="cover">${ROOMS[place].covers[s.i]}</g>
     ${p.n ? `<g class="tag"><rect x="${100 - w / 2}" y="170" width="${w}" height="42" rx="21" fill="#fff6dc"/><text x="100" y="201" text-anchor="middle" font-size="30" fill="#4a2c1d">${esc(p.n)}</text></g>` : ''}</svg>`;
 }
 function look() {
-  place = round % 2 ? 'yard' : 'home';
+  place = Object.keys(ROOMS)[round % 4];
   stage.dataset.scene = round % 3;
-  stage.dataset.look = 'f' + round % 3;
-  stage.dataset.place = place;
-  seat();
+  for (const e of $('rooms').children) e.classList.toggle('on', e.dataset.k === place);
 }
 /* 모두 한 번씩 나온 뒤에 다시 섞는다. 가족이 셋보다 적으면 같은 사람이 여러 곳에서 나온다 */
 function deal() {
@@ -502,21 +505,6 @@ function deal() {
   shuffle(hand);
   spots.forEach((s, i) => hide(s, hand[i]));
 }
-/* 헛간, 울타리, 나무의 밑동(왼쪽 오른쪽 높이)이 언덕 위로 뜨면 그 자리의 땅까지 내린다 */
-const ridge = (() => { const h = stage.querySelector('.h1'), n = h.getTotalLength(), a = []; for (let i = 0; i <= 600; i++) { const q = h.getPointAtLength(n * i / 600); if (q.y < 30) a.push(q); } return a; })();
-function seat() {
-  const land = $('land').getBoundingClientRect();
-  for (const el of document.querySelectorAll('.deco')) {
-    el.style.marginBottom = '';
-    const [a, b, foot] = el.dataset.base.split(' ').map(Number), r = el.getBoundingClientRect(), k = r.height / el.viewBox.baseVal.height;
-    const from = (r.left + a * k - land.left) / land.width * 100, to = (r.left + b * k - land.left) / land.width * 100;
-    let y = 0;
-    for (const q of ridge) if (q.x >= from - 1 && q.x <= to + 1) y = Math.max(y, q.y);
-    const gap = land.top + y / 62 * land.height + r.height * .04 - (r.top + foot * k);
-    if (gap > 0) el.style.marginBottom = -gap + 'px';
-  }
-}
-addEventListener('resize', seat);
 function hop(s) {
   if (!calm.matches) s.el.querySelector('.hop').animate(
     [{ transform: 'none' }, { transform: 'translateY(-26px) scale(1.05,1.08)', offset: .4 }, { transform: 'scale(1.06,.93)', offset: .75 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
@@ -549,7 +537,7 @@ function party() {
     stage.classList.remove('party');
     spots.forEach(s => { s.open = false; s.el.classList.remove('open'); });
     clearTimeout(sayTimer);
-    round = (round + 1) % 6;
+    round = (round + 1) % 12;
     garden.replaceChildren();
     look();
     setTimeout(() => { deal(); turning = false; lastFound = performance.now(); }, 700);
@@ -580,7 +568,7 @@ function touchAt(x, y, target) {
   burst(x, y, 6);
   if (el) { const s = spots.find(o => o.el === el); const quiet = turning && !s.open; meet(s); if (quiet) sound(() => note(x)); return; }
   sound(() => note(x));
-  if (y > stage.querySelector(place === 'home' ? '.floor' : '#land').getBoundingClientRect().top + innerHeight * .1) plant(x, y);
+  if (y > stage.querySelector('.room.on .floor').getBoundingClientRect().top + innerHeight * .1) plant(x, y);
 }
 let holdTimer = 0, holdId = null;
 const letGo = () => { clearTimeout(holdTimer); holdId = null; knob.classList.remove('hold'); };
@@ -640,6 +628,7 @@ document.addEventListener('visibilitychange', () => {
 let idle = 0, began = false, view = 'intro', picking = false, dirty = false;   /* picking: 사진 고르는 창이 떠 있는가, dirty: 가족이 바뀌었는가 */
 const paint = () => {
   $('bSound').lastElementChild.textContent = opt.sound ? '켜짐' : '꺼짐';
+  $('bVoice').lastElementChild.textContent = opt.voice ? '켜짐' : '꺼짐';
   $('bFam').lastElementChild.textContent = people.length + '명';
   $('bFull').lastElementChild.textContent = document.fullscreenElement ? '켜짐' : '꺼짐';
   $('bFull').style.display = document.fullscreenEnabled ? '' : 'none';
@@ -667,6 +656,7 @@ $('bSound').onclick = () => {
   if (opt.sound) { wake(); note(0); }
   else { hush(); if (ac) ac.suspend().catch(() => {}); }
 };
+$('bVoice').onclick = () => { opt.voice = !opt.voice; save(); hush(); };
 $('bFull').onclick = () => { try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); p && p.catch(() => {}); } catch {} };
 document.addEventListener('fullscreenchange', paint);
 $('back').onclick = closePanel;
@@ -908,9 +898,8 @@ function endRec() {
 $('talk').onclick = () => { if (!take) { rename(); startRec(who); } else if (performance.now() - take.t0 > 500) stopRec(); };
 
 /* ---------- 시작 ---------- */
-$('stars').innerHTML = Array.from({ length: 34 }, (_, i) => `<path d="M${(i * 61.8 + 5) % 100} ${(i * i * 7.3 + 3) % 52}h.01" stroke="#fff3c4" stroke-width="${4 + i % 3 * 2}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('');
 const theme = document.documentElement.dataset.theme;
-round = (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches) ? 2 : 0;
+round = (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches) ? 8 : 0;   /* 어두운 화면을 쓰는 기기에서는 거실의 밤부터 */
 lastFound = performance.now();
 look();
 deal();
