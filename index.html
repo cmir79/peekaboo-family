@@ -35,6 +35,10 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
 .win{position:absolute;left:24%;top:5%;height:42vmin}
 .pic{position:absolute;right:7%;top:6%;height:24vmin}
 .item{position:absolute;left:66%;bottom:43%;height:40vmin}
+/* 뒤에서 앞으로: 벽과 바닥, 창문, 벽에 건 것, 서 있는 것. 창문은 밤에도 밝고 앞의 물건은 어두워진다 */
+.pic,.item{transition:filter 2s}
+[data-scene="1"] :is(.pic,.item){filter:sepia(.25) saturate(1.2)}
+[data-scene="2"] :is(.pic,.item){filter:brightness(.66) saturate(.85)}
 .n{opacity:0;transition:opacity 2s}
 [data-scene="0"] .n0,[data-scene="1"] .n1,[data-scene="2"] .n2{opacity:1}
 @media(orientation:portrait){.floor{height:74%}.rug{left:-12%;right:-12%;bottom:9%;height:46%}.win{left:auto;right:6%;top:3.5%;height:38vmin}.pic{right:auto;left:20%;top:3%;height:21vmin}.item{left:auto;right:7%;bottom:60%;height:35vmin}}
@@ -110,7 +114,7 @@ body{position:fixed;inset:0;font:18px/1.4 Jua,"Apple SD Gothic Neo","Malgun Goth
 @media(prefers-reduced-motion:reduce){
   .eyes,.party .hop{animation:none}
   .pop,.open .pop{transition:transform .2s ease-out}
-  .room,.tint,.n{transition-duration:.4s}
+  .room,.tint,.pic,.item,.n{transition-duration:.4s}
 }
 </style>
 </head>
@@ -256,14 +260,14 @@ const ROOMS = {
       '<rect x="18" y="124" width="164" height="100" rx="12" fill="#fdfdfd"/><path d="M152 124h18q12 0 12 12v76q0 12-12 12h-18z" fill="#dbe4ec"/><path d="M18 148h164" stroke="#c5d0dc" stroke-width="4"/><rect x="30" y="132" width="34" height="9" rx="4" fill="#9fb0c2"/><circle cx="126" cy="136" r="5" fill="#ff7a62"/><circle cx="143" cy="136" r="5" fill="#4fc0b0"/><circle cx="96" cy="186" r="33" fill="#9fb0c2"/><circle cx="96" cy="186" r="25" fill="#7cc4ea"/><path d="M72 190q12-10 24 0t24 0q-2 20-24 21-22-1-24-21z" fill="#cfeefb"/>',
       '<path d="M26 152c-4-26 20-34 34-22 12-14 34-12 42 0 12-12 34-10 40 2 18-4 34 4 30 20z" fill="#fff4cf"/><path d="M60 130q12 6 12 22M102 130q-10 8-8 22M142 132q-8 8-6 20" fill="none" stroke="#e6cf96" stroke-width="5" stroke-linecap="round"/><path d="M14 146h172l-14 72q-1 6-8 6H36q-7 0-8-6z" fill="#ff8fb5"/><path d="M150 146h36l-14 72q-1 6-8 6h-24z" fill="#e06d97"/><g fill="#ffc6da"><rect x="42" y="168" width="12" height="36" rx="6"/><rect x="68" y="168" width="12" height="36" rx="6"/><rect x="94" y="168" width="12" height="36" rx="6"/><rect x="120" y="168" width="12" height="36" rx="6"/></g><rect x="6" y="140" width="188" height="16" rx="8" fill="#ffb3cc"/>'] }
 };
-$('rooms').innerHTML = Object.entries(ROOMS).map(([k, o]) => `<div class="room ${k}" data-k="${k}"><div class="floor"></div><div class="rug"></div>
-  <svg class="pic" viewBox="0 0 110 92">${o.pic}</svg><svg class="item" viewBox="0 0 108 132">${o.item}</svg><div class="tint"></div>
+$('rooms').innerHTML = Object.entries(ROOMS).map(([k, o]) => `<div class="room ${k}" data-k="${k}"><div class="floor"></div><div class="rug"></div><div class="tint"></div>
   <svg class="win" viewBox="0 0 150 130"><rect x="8" y="6" width="134" height="110" rx="8" fill="#fff6e4"/>
     <g class="n n0"><path d="M18 16h114v90H18z" fill="#8fd4f3"/><circle cx="96" cy="38" r="12" fill="#ffd23f"/><path d="M36 66a9 9 0 0 1 4-17 14 14 0 0 1 26 0 9 9 0 0 1 2 17z" fill="#fff"/></g>
     <g class="n n1"><path d="M18 16h114v90H18z" fill="#ffb27c"/><circle cx="96" cy="78" r="16" fill="#ff6f4e"/></g>
     <g class="n n2"><path d="M18 16h114v90H18z" fill="#2b3a7c"/><path d="M98 28a14 14 0 1 0 10 20 13 13 0 0 1-10-20z" fill="#ffeeb0"/><path d="M50 32h.01M62 54h.01M46 78h.01M88 80h.01M66 92h.01" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/></g>
     <path d="M75 16v90M18 61h114" stroke="#fff6e4" stroke-width="6"/><path d="M0 114h150v12H0z" fill="#fffdf4"/>
-    <path d="M2 2h34c2 40-6 76-34 98zM148 2h-34c-2 40 6 76 34 98z" fill="${o.cur[0]}"/><path d="M0 0h150v10H0z" fill="${o.cur[1]}"/></svg></div>`).join('');
+    <path d="M2 2h34c2 40-6 76-34 98zM148 2h-34c-2 40 6 76 34 98z" fill="${o.cur[0]}"/><path d="M0 0h150v10H0z" fill="${o.cur[1]}"/></svg>
+  <svg class="pic" viewBox="0 0 110 92">${o.pic}</svg><svg class="item" viewBox="0 0 108 132">${o.item}</svg></div>`).join('');
 
 /* ---------- 소리: 합성한 효과음과 가족이 녹음한 말 ---------- */
 let ac = null, out = null, noiseBuf = null, bus = null;
