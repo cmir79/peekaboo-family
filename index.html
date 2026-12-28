@@ -277,10 +277,10 @@ try { Object.assign(opt, JSON.parse(localStorage.getItem('family-opt') || '{}'))
 
 function build() {
   /* 아이폰 무음 모드에서도 놀이 소리가 나게 한다(지원하는 판만) */
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  try { if (navigator.audioSession && !mic) navigator.audioSession.type = 'playback'; } catch {}
   const c = ac = new (window.AudioContext || window.webkitAudioContext)();
-  ran = c.state === 'running'; bus = null; clock = { at: 0, t: -1 };
-  c.onstatechange = () => { if (ac !== c) return; if (c.state === 'running') ran = true; else if (ran && !document.hidden && opt.sound) c.resume().catch(() => {}); };
+  ran = c.state === 'running'; bus = null; broken = false; clock = { at: 0, t: -1 };
+  c.onstatechange = () => { if (ac !== c) return; if (c.state === 'running') ran = true; else if (c.state === 'interrupted') broken = true; else if (ran && !document.hidden && opt.sound) c.resume().catch(() => {}); };
   const comp = c.createDynamicsCompressor();
   comp.threshold.value = -20; comp.ratio.value = 12;
   out = c.createGain(); out.gain.value = .45;
@@ -289,6 +289,15 @@ function build() {
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 }
+/* 화면을 내렸다 올리면 아이폰은 소리 장치가 켜졌다고 하면서 소리를 내지 않는 일이 있다.
+   그래서 내릴 때 버리고, 돌아와 처음 누를 때 새로 만든다 */
+let broken = false;   /* broken: 다른 앱이 끼어들어 믿을 수 없게 된 장치 */
+function drop() {
+  cut();
+  const old = ac; ac = null;
+  if (old) old.close().catch(() => {});
+  try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch {}
+}
 /* 전화나 다른 앱이 끼어들면 소리 장치가 멈춘 채 돌아오지 않는 일이 있다.
    깨워도 안 되면 손을 뗄 때 새로 만들고, 방금 못 낸 소리를 다시 낸다 */
 function wake(e) {
@@ -296,7 +305,7 @@ function wake(e) {
   try {
     if (!ac) build();
     const now = performance.now(), frozen = ac.state === 'running' && ac.currentTime === clock.t && now - clock.at > 250;
-    if (ac.state !== 'running' || frozen) {
+    if (ac.state !== 'running' || frozen || (broken && !take)) {
       if (ran && e && e.type !== 'pointerdown') {
         const old = ac, again = redo;
         build();
@@ -624,9 +633,9 @@ setInterval(() => {
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
-  hush(); fingers.clear(); letGo(); endRec();
-  if (ac) ac.suspend().catch(() => {});
+  fingers.clear(); letGo(); endRec(); drop();
 });
+addEventListener('pagehide', drop);
 
 /* ---------- 어른용 화면 ---------- */
 let idle = 0, began = false, view = 'intro', picking = false, dirty = false;   /* picking: 사진 고르는 창이 떠 있는가, dirty: 가족이 바뀌었는가 */
